@@ -1,0 +1,14 @@
+{
+  "service": "rls-ui-voice",
+  "role": "peer",
+  "target": "rls-ui-daemon",
+  "default_safe": true,
+  "voice": {
+    "enabled": false,
+    "piperUrl": "http://127.0.0.1:8790",
+    "capability": "voice",
+    "fallback": "browser-speech-synthesis-or-none"
+  },
+  "depends_on": ["sparknet-peer-piper-worker.service"],
+  "notes": "Declarative wiring for SparkNet peer nodes that run rls-ui. Keep disabled by default; when enabled, rls-ui daemon proxies Piper on loopback only. No public bind, no auth, no authority-plane mounts/secrets. Runtime/operator verification required on target host."
+}

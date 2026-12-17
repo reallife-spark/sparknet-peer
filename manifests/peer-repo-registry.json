@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0",
+  "contract": "peer-repo-registry",
+  "description": "Draft registry of peer-local repos whose canonical forge/issue tracker is master-hosted Gitea. Code stays in the peer-local repo; this file records provenance/pointers only. No secrets.",
+  "repos": []
+}

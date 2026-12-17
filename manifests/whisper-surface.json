@@ -1,0 +1,24 @@
+{
+  "service": "voice-bridge",
+  "role": "peer",
+  "components": {
+    "piper_worker": {
+      "bind": "127.0.0.1:8790",
+      "public": false,
+      "system_unit": "sparknet-peer-piper-worker.service",
+      "protocol": "http",
+      "endpoints": ["/healthz", "/synthesize"],
+      "auth": "none-loopback-only"
+    },
+    "voice_bridge": {
+      "bind": "local-process",
+      "public": false,
+      "system_unit": "sparknet-peer-voice-bridge.service",
+      "protocol": "local/stdio+http-client",
+      "depends_on": ["sparknet-peer-piper-worker.service"]
+    }
+  },
+  "mounts": [],
+  "forbidden_mounts": ["/run/sparknet/signer.sock", "/etc/sparknet/keys", "/var/lib/sparknet/role-vault", "/mnt/knowledge/home", "/var/run/docker.sock"],
+  "notes": "Peer role whisper voice packaging. Piper service defaults to loopback; no 0.0.0.0 bind, no auth, no authority-plane mounts/secrets. Whisper bridge is a local consumer of opencode serve and optional Piper service. Real runtime/model evidence is operator-only."
+}

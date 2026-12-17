@@ -1,0 +1,21 @@
+# Peer whisper voice bridge. Consumes opencode serve and optional local Piper worker.
+# No authority-plane mounts/secrets. No public bind.
+[Unit]
+Description=sparknet-peer-voice-bridge local whisper/opencode voice bridge
+After=network.target sparknet-peer-piper-worker.service
+Wants=sparknet-peer-piper-worker.service
+
+[Service]
+Type=simple
+User=sparknet-voice
+Group=sparknet-voice
+EnvironmentFile=-/etc/sparknet/voice.env
+Environment=PIPER_URL=http://127.0.0.1:8790
+ExecStart=/usr/local/libexec/sparknet/sparknet-voice-bridge
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

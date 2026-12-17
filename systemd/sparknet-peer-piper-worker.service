@@ -1,0 +1,20 @@
+# Peer warm Piper synthesis worker for the whisper voice bridge.
+# Loopback-only, no auth, no authority-plane mounts/secrets.
+[Unit]
+Description=sparknet-peer-piper-worker loopback Piper synthesis (127.0.0.1:8790)
+After=network.target
+
+[Service]
+Type=simple
+User=sparknet-voice
+Group=sparknet-voice
+EnvironmentFile=-/etc/sparknet/voice.env
+Environment=PIPER_ADDR=127.0.0.1:8790
+ExecStart=/usr/local/libexec/sparknet/sparknet-piper-worker
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

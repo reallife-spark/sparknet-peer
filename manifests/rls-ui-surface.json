@@ -1,0 +1,39 @@
+{
+  "service": "sparknet-peer-rls-ui",
+  "role": "peer",
+  "separate_from": "home-system-rls-ui",
+  "bind": "127.0.0.1:8787",
+  "public": false,
+  "auth": "required-peer-local",
+  "data_scope_allowlist": [
+    "peer-local-repo-metadata",
+    "peer-local-operational-status",
+    "peer-local-ai-instance-status"
+  ],
+  "data_scope_deny": [
+    "master-wide-user-information",
+    "all-gitea-accounts-authority",
+    "authority-plane-secrets",
+    "signer-sockets",
+    "private-keys",
+    "docker-socket",
+    "role-vault-authority-mounts",
+    "home-vault-authority-mounts"
+  ],
+  "gitea": {
+    "endpoint": "http://10.100.0.1:4230",
+    "mode": "master-canonical-peer-access",
+    "access": "peer-scoped-no-master-wide-authority"
+  },
+  "ai": {
+    "mode": "peer-local-ai-instance",
+    "local_only_default": true
+  },
+  "voice": {
+    "enabled": false,
+    "piperUrl": "http://127.0.0.1:8790",
+    "capability": "voice",
+    "fallback": "browser-speech-synthesis-or-none"
+  },
+  "notes": "Draft separate SparkNet peer rls-ui surface. Local peer info/AI only; master Gitea endpoint configured; no master-wide account authority. No public bind, no authority-plane mounts. Implementation/operator evidence required."
+}
